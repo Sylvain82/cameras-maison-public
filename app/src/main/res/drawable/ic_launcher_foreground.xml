@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premier plan : une maison blanche dont la « fenêtre » est un objectif de caméra. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ombre douce -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M54,30L84,55L77,55L77,82Q77,85 74,85L34,85Q31,85 31,82L31,55L24,55Z" />
+    <!-- Maison -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,27L83,52L76,52L76,79Q76,82 73,82L35,82Q32,82 32,79L32,52L25,52Z" />
+    <!-- Corps de l'objectif -->
+    <path
+        android:fillColor="#FF1E1B4B"
+        android:pathData="M41,63a13,13 0,1 0,26 0a13,13 0,1 0,-26 0" />
+    <!-- Lentille en dégradé cyan → bleu -->
+    <path android:pathData="M46,63a8,8 0,1 0,16 0a8,8 0,1 0,-16 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="46"
+                android:startY="55"
+                android:endX="62"
+                android:endY="71">
+                <item android:offset="0" android:color="#FF22D3EE" />
+                <item android:offset="1" android:color="#FF3B82F6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Reflet -->
+    <path
+        android:fillColor="#E6FFFFFF"
+        android:pathData="M49,60a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0" />
+    <!-- Voyant « en direct » -->
+    <path
+        android:fillColor="#FF22C55E"
+        android:pathData="M67,52.5a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0" />
+</vector>

@@ -1,0 +1,58 @@
+# Fabrication automatique de l'application à chaque envoi sur « main ».
+# L'APK est publiée dans une « Release » GitHub, téléchargeable depuis le téléphone.
+name: Fabrication de l'APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lancement manuel depuis l'onglet « Actions »
+
+permissions:
+  contents: write # nécessaire pour créer la Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Gradle (avec cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Clé de signature (la même que sur le PC, pour que le téléphone accepte la mise à jour)
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$DEBUG_KEYSTORE_B64" ]; then
+            echo "::warning::Secret DEBUG_KEYSTORE_B64 absent : l'APK aura une autre signature que celle installée sur le téléphone."
+            exit 0
+          fi
+          mkdir -p ~/.android
+          echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+
+      - name: Compilation
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "cameras-maison-${{ github.run_number }}.apk"
+
+      - name: Archive de la fabrication
+        uses: actions/upload-artifact@v4
+        with:
+          name: cameras-maison-apk
+          path: cameras-maison-*.apk
+
+      - name: Publication dans une Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" "cameras-maison-${{ github.run_number }}.apk" \
+            --title "Caméras Maison – version ${{ github.run_number }}" \
+            --notes "Fabriquée automatiquement depuis le commit ${{ github.sha }}. Sur le téléphone : télécharger l'APK puis l'ouvrir pour mettre à jour." \
+            --latest
