@@ -119,3 +119,8 @@ Tuile « 📺 Télé » : association (demande à accepter une fois sur la tél�
 applications. Protocole SSAP de webOS sur WebSocket chiffré (port 3001), comme l'appli LG ThinQ ; la clé
 d'association est gardée chiffrée. Rallumage par Wake-on-LAN (option « Allumer via le Wi-Fi » sur la télé).
 À l'ouverture du portail, la télé affiche « 🏠 Ouverture du portail ». Code : `LgTvClient.kt`, `TvScreen.kt`.
+
+## Frigate (Raspberry Pi)
+
+Pour que Frigate reçoive la vraie vidéo de l'interphone (et non des photos floues), voir [`frigate/`](frigate/README.md) :
+un relais `hiipcam.py` pour go2rtc et la configuration conseillée.
